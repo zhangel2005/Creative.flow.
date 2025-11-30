@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Tracking System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Mode Selection Modal -->
+    <div class="mode-modal" id="modeModal">
+        <div class="mode-modal-content">
+            <h2>Welcome to Design Tracker</h2>
+            <p>Enter designer code or leave blank for client mode</p>
+            <input type="password" id="modeCode" placeholder="Designer Code (optional)">
+            <button id="enterBtn">Enter</button>
+        </div>
+    </div>
+
+    <!-- Navigation Icons -->
+    <div class="nav-icons">
+        <div class="icon-btn" id="homeBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+        </div>
+        <div class="icon-btn" id="paymentBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+        </div>
+        <div class="mode-indicator" id="modeIndicator">Client Mode</div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <button class="arrow-btn" id="prevMonth">&lt;</button>
+                <h1 id="currentMonth">November 2025</h1>
+                <button class="arrow-btn" id="nextMonth">&gt;</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+    </div>
+
+    <!-- Projects Page -->
+    <div id="projectsPage" class="page">
+        <div class="projects-header">
+            <button class="back-btn" id="backBtn">&larr;</button>
+            <h1 id="projectsTitle">Projects of</h1>
+        </div>
+        <div class="upload-boxes">
+            <div class="upload-box" data-type="story" data-price="200">
+                <h3>Story (Rs.200)</h3>
+                <div class="drop-zone">
+                    <input type="file" accept="image/*,video/*" multiple class="file-input">
+                    <p>Drag & Drop or Click to Upload</p>
+                </div>
+                <div class="uploaded-files"></div>
+            </div>
+            <div class="upload-box" data-type="post" data-price="350">
+                <h3>Post (Rs.350)</h3>
+                <div class="drop-zone">
+                    <input type="file" accept="image/*,video/*" multiple class="file-input">
+                    <p>Drag & Drop or Click to Upload</p>
+                </div>
+                <div class="uploaded-files"></div>
+            </div>
+            <div class="upload-box" data-type="normreel" data-price="400">
+                <h3>Norm.Reel (Rs.400)</h3>
+                <div class="drop-zone">
+                    <input type="file" accept="image/*,video/*" multiple class="file-input">
+                    <p>Drag & Drop or Click to Upload</p>
+                </div>
+                <div class="uploaded-files"></div>
+            </div>
+            <div class="upload-box" data-type="proreel" data-price="500">
+                <h3>Pro.Reel (Rs.500)</h3>
+                <div class="drop-zone">
+                    <input type="file" accept="image/*,video/*" multiple class="file-input">
+                    <p>Drag & Drop or Click to Upload</p>
+                </div>
+                <div class="uploaded-files"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Page -->
+    <div id="paymentPage" class="page">
+        <div class="payment-header">
+            <button class="arrow-btn" id="prevPaymentMonth">&lt;</button>
+            <h1 id="paymentMonth">Payment for November, 2025</h1>
+            <button class="arrow-btn" id="nextPaymentMonth">&gt;</button>
+        </div>
+        <div class="payment-table">
+            <div class="table-header">
+                <div>Description</div>
+                <div>per artwork</div>
+                <div>Amount</div>
+            </div>
+            <div class="table-row">
+                <div>Story</div>
+                <div>Rs.200</div>
+                <div id="storyAmount">Rs.0</div>
+            </div>
+            <div class="table-row">
+                <div>Post</div>
+                <div>Rs.350</div>
+                <div id="postAmount">Rs.0</div>
+            </div>
+            <div class="table-row">
+                <div>Norm. Reel</div>
+                <div>Rs.400</div>
+                <div id="normreelAmount">Rs.0</div>
+            </div>
+            <div class="table-row">
+                <div>Pro. Reel</div>
+                <div>Rs.500</div>
+                <div id="proreelAmount">Rs.0</div>
+            </div>
+            <div class="table-row total-row">
+                <div>Total</div>
+                <div></div>
+                <div id="totalAmount">Rs.0</div>
+            </div>
+        </div>
+        <button class="payment-status-btn" id="paymentStatusBtn">Pending</button>
+    </div>
+
+    <!-- Media Viewer Modal -->
+    <div class="media-modal" id="mediaModal">
+        <button class="media-modal-close" id="closeModal">✕</button>
+        <div class="media-modal-content" id="modalContent"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
